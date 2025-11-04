@@ -1,12 +1,17 @@
 ---
 - name: Web Server Setup Playbook
   hosts: localhost
-  connection: local
+  gather_facts: yes
+  
   vars:
-    ansible_python_interpreter: /usr/bin/python3.11 
+    # 이 부분을 확인하고 수정하세요.
+    ansible_python_interpreter: /usr/bin/python3
+    # 또는 /usr/bin/python3.9 등 시스템에 설치된 최신 버전으로 지정
+    
   tasks:
-    - name: Create a test file in the home directory
-      ansible.builtin.file:
-        path: ./ansible_test_ok.txt 
-        state: touch
-        mode: '0644'
+    - name: Ensure httpd is installed
+      ansible.builtin.package:
+        name: httpd
+        state: present
+
+# ... 나머지 내용 ...
