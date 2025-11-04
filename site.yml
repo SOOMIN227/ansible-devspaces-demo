@@ -1,0 +1,12 @@
+---
+- name: Web Server Setup Playbook
+  hosts: localhost
+  connection: local
+  vars:
+    ansible_python_interpreter: /usr/bin/python3.11 
+  tasks:
+    - name: Create a test file in the home directory
+      ansible.builtin.file:
+        path: ./ansible_test_ok.txt 
+        state: touch
+        mode: '0644'
